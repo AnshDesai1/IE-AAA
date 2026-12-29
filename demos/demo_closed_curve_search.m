@@ -34,7 +34,7 @@ opts.secant_init_radius = 1e-6;
 % Random probing
 opts.rng_seed        = 1;
 opts.k_init          = 1.0;
-% true = dense solve, false = fast direct solve
+% true = fast direct solve (FLAM), false = dense solve
 opts.use_flam           = false;
 
 [u, v] = make_random_uv(geom, opts); 

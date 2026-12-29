@@ -40,7 +40,7 @@ opts.secant_init_radius = 1e-4;
 % Random probing
 opts.rng_seed           = 1;
 opts.k_init             = 1.0;
-% true = dense solve, false = fast direct solve
+% true = fast direct solve (FLAM), false = dense solve
 opts.use_flam           = false;
 
 warning('off','MATLAB:nearlySingularMatrix')
@@ -74,9 +74,6 @@ disp('Recovered eigenvalues:')
 for j = 1:numel(kvals)
     fprintf('%.15f\n', kvals(j));
 end
-
-[~,idx] = min(abs(kvals - k_target));
-k_found = kvals(idx);
 
 fprintf('\n Number of Eigenvalues     = %.13f\n', numel(kvals));
 fprintf('Search time       = %.3f s\n', t_search);
